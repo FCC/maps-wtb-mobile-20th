@@ -85,19 +85,22 @@
     <script src="https://api.tiles.mapbox.com/mapbox.js/v3.0.1/mapbox.js"></script>
     <script src="https://api.tiles.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v0.0.4/Leaflet.fullscreen.min.js"></script>
     <script>
-    L.mapbox.accessToken = 'pk.eyJ1IjoiZmNjIiwiYSI6ImNtYmIxMWYxOTFmMjQyanEwcXMzZ2ptZjgifQ.QwL9YqsqopFfsNKEu7BOtQ';
+    L.mapbox.accessToken = 'pk.eyJ1IjoiZmNjIiwiYSI6InBiaGMyLU0ifQ.LOmVYpUCFv2yWpbvxDdQNg;
 
-    var map = L.mapbox.map('map', 'fcc.k74ed5ge', {
-        attributionControl: false,
-        center: [35, -96],
-        zoom: 4,
-        minZoom: 4,
-        maxZoom: 6,
-        legendControl: {
-            position: 'bottomleft'
-        }
-    });
-    //set attribution to false, so doesn't pull layer names (i.e., "OverallMobile_18th")
+// Initialize the map container without the legacy ID parameter
+var map = L.mapbox.map('map', null, {
+    attributionControl: false,
+    center: [35, -96],
+    zoom: 4,
+    minZoom: 4,
+    maxZoom: 6,
+    legendControl: {
+        position: 'bottomleft'
+    }
+});
+
+// Construct and add the modern, active Street Map basemap style
+L.mapbox.styleLayer('mapbox://styles/mapbox/streets-v12').addTo(map);
 
 
     // add new attribution, in place of auto-generated -adds Leaflet attribution
